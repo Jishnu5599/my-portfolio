@@ -1,16 +1,21 @@
-const FALLBACK_SITE_URL = "https://jishnu5599.github.io/my-portfolio";
+const vercelDeploymentUrl =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
+const FALLBACK_SITE_URL = vercelDeploymentUrl
+  ? `https://${vercelDeploymentUrl}`
+  : "http://localhost:3000";
 
-function normalizeSiteUrl(value?: string) {
+function normalizeSiteUrl(value: string | undefined, fallback: string) {
   if (!value) {
-    return FALLBACK_SITE_URL;
+    return fallback;
   }
 
   try {
-    return new URL(value).toString().replace(/\/$/, "");
+    const url = new URL(value.includes("://") ? value : `https://${value}`);
+    return url.toString().replace(/\/$/, "");
   } catch {
-    return FALLBACK_SITE_URL;
+    return fallback;
   }
 }
 
-export const siteUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+export const siteUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL, FALLBACK_SITE_URL);
 export const metadataBase = new URL(siteUrl);

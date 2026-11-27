@@ -34,7 +34,7 @@ Open [http://localhost:3000](http://localhost:3000) in a browser.
 
 ## Deployment configuration
 
-Set `NEXT_PUBLIC_SITE_URL` to the public deployment URL before building if the site is hosted anywhere other than the repository's GitHub Pages URL. This value drives canonical metadata, the sitemap, `robots.txt`, structured data, and the static export base path.
+The static export is configured to serve from the domain root, including on Vercel. Vercel's `VERCEL_PROJECT_PRODUCTION_URL` (or `VERCEL_URL` for preview builds) is used for canonical metadata, the sitemap, `robots.txt`, and structured data. Set `NEXT_PUBLIC_SITE_URL` to override that URL when needed.
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://your-domain.example
@@ -42,6 +42,6 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.example
 
 ## Resume and email
 
-The supplied résumé is available as a DOCX download from `public/resume/Jishnu.V.Resume.docx`. Its public URL is configured from `NEXT_PUBLIC_SITE_URL` so it works with the static deployment path. To replace it with a PDF, add the approved PDF under `public/resume/` and update `resumeHref` in `lib/portfolio.ts`.
+The supplied résumé is available as a DOCX download from `public/resume/Jishnu.V.Resume.docx` at `/resume/Jishnu.V.Resume.docx`. To replace it with a PDF, add the approved PDF under `public/resume/` and update `resumeHref` in `lib/portfolio.ts`.
 
 Add a public contact email to the `contact` object in `lib/portfolio.ts` to enable the accessible copy-to-clipboard control.

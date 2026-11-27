@@ -1,5 +1,3 @@
-import { siteUrl } from "./site";
-
 export type Experience = {
   company: string;
   role: string;
@@ -50,7 +48,7 @@ export const siteConfig: SiteConfig = {
     "Senior software engineer designing secure, scalable backend platforms, distributed systems, cloud infrastructure, and AI-enabled applications.",
   linkedinUrl: "https://www.linkedin.com/in/jishnu-vallabhaneni-431513180",
   githubUrl: "https://github.com/Jishnu5599",
-  resumeHref: new URL("resume/Jishnu.V.Resume.docx", `${siteUrl}/`).toString(),
+  resumeHref: "/resume/Jishnu.V.Resume.docx",
 };
 
 export const contact: ContactDetails = {

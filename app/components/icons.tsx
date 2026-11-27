@@ -99,3 +99,45 @@ export function SunIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function PlayIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M7.5 4.9a1 1 0 0 1 1.5-.86l11.2 6.46a1.73 1.73 0 0 1 0 3L9 19.96a1 1 0 0 1-1.5-.86V4.9Z" />
+    </svg>
+  );
+}
+
+export function PauseIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M7 5.5A1.5 1.5 0 0 1 8.5 4h1A1.5 1.5 0 0 1 11 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-1A1.5 1.5 0 0 1 7 18.5v-13Zm6 0A1.5 1.5 0 0 1 14.5 4h1A1.5 1.5 0 0 1 17 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-13Z" />
+    </svg>
+  );
+}
+
+export function ArrowPathIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" {...props}>
+      <path d="M20 7v5h-5M4.9 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5m10.1 3a7.5 7.5 0 0 1-12.6 2L4 12" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+type SpeakerIconProps = IconProps & { muted?: boolean };
+
+export function SpeakerIcon({ muted = false, ...props }: SpeakerIconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" {...props}>
+      <path d="M11 5 6 9H3v6h3l5 4V5Z" strokeLinecap="round" strokeLinejoin="round" />
+      {muted ? (
+        <path d="m16 9 5 6m0-6-5 6" strokeLinecap="round" />
+      ) : (
+        <>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7" strokeLinecap="round" />
+          <path d="M18 6a8.5 8.5 0 0 1 0 12" strokeLinecap="round" />
+        </>
+      )}
+    </svg>
+  );
+}

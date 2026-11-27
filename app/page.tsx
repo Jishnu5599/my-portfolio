@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Link from "next/link";
 import CopyEmailButton from "./components/copy-email-button";
+import DigitalHumanIntroduction from "./components/digital-human-introduction";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -45,6 +48,14 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  const publicDirectory = join(process.cwd(), "public");
+  const videoAvailable = existsSync(
+    join(publicDirectory, "videos", "jishnu-introduction.mp4")
+  );
+  const posterAvailable = existsSync(
+    join(publicDirectory, "images", "jishnu-avatar-poster.webp")
+  );
+
   return (
     <main id="main-content" className={styles.page}>
       <PageBackground />
@@ -53,15 +64,20 @@ export default function Home() {
         <div className={styles.container}>
           <div className={styles.heroGrid}>
             <div className={styles.heroContent}>
-              <p className={styles.eyebrow}>{siteConfig.role}</p>
+              <p className={styles.eyebrow}>Senior Software Engineer</p>
               <h1 id="hero-title" className={styles.heroTitle}>
-                Engineering resilient systems for complex, high-stakes work.
+                Jishnu Vallabhaneni
               </h1>
               <p className={styles.heroLead}>
-                I design and build enterprise-grade Java platforms, AI-enabled microservices,
-                and modern full-stack applications with a focus on scalable architecture,
-                secure APIs, and long-term maintainability.
+                I build reliable software for complex challenges—bringing together backend
+                engineering, cloud platforms, and thoughtful product experiences.
               </p>
+
+              <ul className={styles.heroHighlights} aria-label="Engineering specialties">
+                <li>Java &amp; Spring</li>
+                <li>Distributed systems</li>
+                <li>Cloud &amp; AI</li>
+              </ul>
 
               <div className={styles.heroActions}>
                 <a className={`${styles.button} ${styles.buttonPrimary}`} href="#experience">
@@ -79,24 +95,10 @@ export default function Home() {
               </p>
             </div>
 
-            <aside className={styles.heroPanel} aria-labelledby="engineering-focus-title">
-              <div className={styles.heroPanelHeader}>
-                <span className={styles.statusDot} aria-hidden="true" />
-                <span>Engineering focus</span>
-              </div>
-              <h2 id="engineering-focus-title" className={styles.heroPanelTitle}>
-                The foundations behind dependable digital products.
-              </h2>
-              <ul className={styles.heroPanelList}>
-                {engineeringFocus.map((focus) => (
-                  <li key={focus.title}>
-                    <span className={styles.heroPanelNumber}>{focus.number}</span>
-                    <span>{focus.title}</span>
-                    <ArrowUpRightIcon className={styles.heroPanelIcon} />
-                  </li>
-                ))}
-              </ul>
-            </aside>
+            <DigitalHumanIntroduction
+              videoAvailable={videoAvailable}
+              posterAvailable={posterAvailable}
+            />
           </div>
         </div>
       </section>

@@ -45,3 +45,11 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.example
 The supplied résumé is available as a DOCX download from `public/resume/Jishnu.V.Resume.docx` at `/resume/Jishnu.V.Resume.docx`. To replace it with a PDF, add the approved PDF under `public/resume/` and update `resumeHref` in `lib/portfolio.ts`.
 
 Add a public contact email to the `contact` object in `lib/portfolio.ts` to enable the accessible copy-to-clipboard control.
+
+## Video introduction
+
+The home page includes an accessible introduction panel with a click-to-play mascot video and transcript. The finalized video, including its original synchronized audio, is stored at `public/videos/jishnu-introduction.mp4`. Playback is never started automatically.
+
+English captions are in `public/videos/jishnu-introduction.en.vtt`. Add a poster as `public/images/jishnu-avatar-poster.webp` if one is available; the player works without one.
+
+The static export includes the video and captions at `/videos/jishnu-introduction.mp4` and `/videos/jishnu-introduction.en.vtt`. Commit the assets and deploy to Vercel as usual.

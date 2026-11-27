@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
-import styles from "../page.module.css";
+import { MoonIcon, SunIcon } from "./icons";
+import styles from "./theme-toggle.module.css";
 
 type Theme = "dark" | "light";
 
-function getPreferredTheme(): Theme {
+function getStoredTheme(): Theme | null {
   try {
     const storedTheme = window.localStorage.getItem("theme");
 
@@ -16,9 +17,17 @@ function getPreferredTheme(): Theme {
     // Storage can be unavailable in privacy-restricted browser contexts.
   }
 
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
+  return null;
+}
+
+function getSystemTheme(): Theme {
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";
+}
+
+function getPreferredTheme(): Theme {
+  return getStoredTheme() ?? getSystemTheme();
 }
 
 function setDocumentTheme(theme: Theme) {
@@ -34,12 +43,26 @@ export default function ThemeToggle() {
     if (currentTheme !== "dark" && currentTheme !== "light") {
       setDocumentTheme(getPreferredTheme());
     }
+
+    if (!window.matchMedia) {
+      return;
+    }
+
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const followSystemTheme = () => {
+      if (!getStoredTheme()) {
+        setDocumentTheme(mediaQuery.matches ? "dark" : "light");
+      }
+    };
+
+    mediaQuery.addEventListener("change", followSystemTheme);
+    return () => mediaQuery.removeEventListener("change", followSystemTheme);
   }, []);
 
   const toggleTheme = () => {
     const nextTheme: Theme =
       document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-
+    setDocumentTheme(nextTheme);
     setDocumentTheme(nextTheme);
 
     try {
@@ -55,12 +78,15 @@ export default function ThemeToggle() {
       className={styles.toggle}
       onClick={toggleTheme}
       aria-label="Toggle color theme"
+      title="Toggle color theme"
     >
-      <span className={styles.themeToDark} aria-hidden="true">
-        🌙 Dark
+      <span className={`${styles.label} ${styles.toDark}`}>
+        <MoonIcon />
+        <span className={styles.labelText}>Dark</span>
       </span>
-      <span className={styles.themeToLight} aria-hidden="true">
-        ☀️ Light
+      <span className={`${styles.label} ${styles.toLight}`}>
+        <SunIcon />
+        <span className={styles.labelText}>Light</span>
       </span>
     </button>
   );

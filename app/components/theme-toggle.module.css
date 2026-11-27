@@ -1,0 +1,59 @@
+.toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.65rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-strong);
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.toggle:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.label svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.toLight {
+  display: none;
+}
+
+:global(html[data-theme="dark"]) .toDark {
+  display: none;
+}
+
+:global(html[data-theme="dark"]) .toLight {
+  display: inline-flex;
+}
+
+@media (max-width: 760px) {
+  .toggle {
+    top: 0.78rem;
+    right: 0.75rem;
+    min-height: 2.65rem;
+    padding-inline: 0.65rem;
+  }
+
+  .labelText {
+    display: none;
+  }
+}

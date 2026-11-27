@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
 import styles from "../page.module.css";
@@ -33,7 +31,7 @@ export default function About() {
             </p>
 
             <p className={styles.text}>
-              When I'm not coding, you might find me experimenting with new
+              When I&apos;m not coding, you might find me experimenting with new
               technologies, contributing to open source projects, or exploring
               the great outdoors.
             </p>

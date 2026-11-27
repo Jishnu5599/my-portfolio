@@ -1,26 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import styles from "./page.module.css";
 import Link from "next/link";
 
 export default function Home() {
-  const [isDark, setIsDark] = useState(false);
-
-  // Initialize theme correctly
-  useEffect(() => {
-    const stored = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    const shouldBeDark = stored === "dark" || (!stored && prefersDark);
-
-    document.documentElement.dataset.theme = shouldBeDark ? "dark" : "light";
-    setIsDark(shouldBeDark);
-  }, []);
-
   // Scroll-based reveal
   useEffect(() => {
     const elements = document.querySelectorAll("[data-reveal]");
+
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((element) => element.classList.add(styles.visible));
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -37,25 +29,8 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-  // Toggle theme (DOM = source of truth)
-  const toggleTheme = () => {
-    const currentlyDark =
-      document.documentElement.dataset.theme === "dark";
-
-    const next = !currentlyDark;
-
-    document.documentElement.dataset.theme = next ? "dark" : "light";
-    localStorage.setItem("theme", next ? "dark" : "light");
-    setIsDark(next);
-  };
-
   return (
     <main className={styles.page}>
-      {/* THEME TOGGLE */}
-      <button className={styles.toggle} onClick={toggleTheme}>
-        {isDark ? "☀️ Light" : "🌙 Dark"}
-      </button>
-
       {/* BACKDROP */}
       <div className={styles.grid} />
       <div className={styles.glowLeft} />
